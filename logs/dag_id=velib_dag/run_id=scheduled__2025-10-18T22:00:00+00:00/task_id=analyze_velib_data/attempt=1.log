@@ -1,0 +1,13 @@
+{"timestamp":"2025-10-18T22:00:03.729837Z","level":"info","event":"DAG bundles loaded: dags-folder, example_dags","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2025-10-18T22:00:03.730182Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/velib_dag.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2025-10-18T22:00:03.799244Z","level":"warning","event":"The `airflow.operators.python.PythonOperator` attribute is deprecated. Please use `'airflow.providers.standard.operators.python.PythonOperator'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/velib_dag.py","lineno":270,"logger":"py.warnings"}
+{"timestamp":"2025-10-18T22:00:03.818055Z","level":"info","event":"Task instance is in running state","logger":"task.stdout"}
+{"timestamp":"2025-10-18T22:00:03.818569Z","level":"info","event":" Previous state of the Task instance: TaskInstanceState.QUEUED","logger":"task.stdout"}
+{"timestamp":"2025-10-18T22:00:03.818987Z","level":"info","event":"Current task name:analyze_velib_data","logger":"task.stdout"}
+{"timestamp":"2025-10-18T22:00:03.819362Z","level":"info","event":"Dag name:velib_dag","logger":"task.stdout"}
+{"timestamp":"2025-10-18T22:00:03.843701Z","level":"warning","event":"pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.","category":"UserWarning","filename":"/opt/airflow/dags/velib_dag.py","lineno":433,"logger":"py.warnings"}
+{"timestamp":"2025-10-18T22:00:04.342973Z","level":"info","event":"✅ Analysis completed and stored in velib_analysis & velib_analysis_history","logger":"task.stdout"}
+{"timestamp":"2025-10-18T22:00:04.349366Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator","filename":"python.py","lineno":218}
+{"timestamp":"2025-10-18T22:00:04.363332Z","level":"info","event":"Task instance in success state","logger":"task.stdout"}
+{"timestamp":"2025-10-18T22:00:04.363962Z","level":"info","event":" Previous state of the Task instance: TaskInstanceState.RUNNING","logger":"task.stdout"}
+{"timestamp":"2025-10-18T22:00:04.364364Z","level":"info","event":"Task operator:<Task(PythonOperator): analyze_velib_data>","logger":"task.stdout"}

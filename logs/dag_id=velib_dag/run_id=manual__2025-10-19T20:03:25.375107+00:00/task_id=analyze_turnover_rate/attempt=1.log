@@ -1,0 +1,12 @@
+{"timestamp":"2025-10-19T20:03:34.236425Z","level":"info","event":"DAG bundles loaded: dags-folder, example_dags","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2025-10-19T20:03:34.237130Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/velib_dag.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2025-10-19T20:03:34.516457Z","level":"warning","event":"The `airflow.operators.python.PythonOperator` attribute is deprecated. Please use `'airflow.providers.standard.operators.python.PythonOperator'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/velib_dag.py","lineno":290,"logger":"py.warnings"}
+{"timestamp":"2025-10-19T20:03:34.569463Z","level":"info","event":"Task instance is in running state","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:03:34.571671Z","level":"info","event":" Previous state of the Task instance: TaskInstanceState.QUEUED","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:03:34.572745Z","level":"info","event":"Current task name:analyze_turnover_rate","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:03:34.573503Z","level":"info","event":"Dag name:velib_dag","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:03:34.635508Z","level":"warning","event":"pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.","category":"UserWarning","filename":"/opt/airflow/dags/velib_dag.py","lineno":513,"logger":"py.warnings"}
+{"timestamp":"2025-10-19T20:03:40.702685Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator","filename":"python.py","lineno":218}
+{"timestamp":"2025-10-19T20:03:40.746472Z","level":"info","event":"Task instance in success state","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:03:40.748603Z","level":"info","event":" Previous state of the Task instance: TaskInstanceState.RUNNING","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:03:40.750435Z","level":"info","event":"Task operator:<Task(PythonOperator): analyze_turnover_rate>","logger":"task.stdout"}

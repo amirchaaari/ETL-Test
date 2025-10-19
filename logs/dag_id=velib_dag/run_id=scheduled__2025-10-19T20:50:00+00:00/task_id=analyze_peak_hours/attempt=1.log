@@ -1,0 +1,13 @@
+{"timestamp":"2025-10-19T20:50:10.973033Z","level":"info","event":"DAG bundles loaded: dags-folder, example_dags","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2025-10-19T20:50:10.975620Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/velib_dag.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2025-10-19T20:50:11.217100Z","level":"warning","event":"The `airflow.operators.python.PythonOperator` attribute is deprecated. Please use `'airflow.providers.standard.operators.python.PythonOperator'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/velib_dag.py","lineno":291,"logger":"py.warnings"}
+{"timestamp":"2025-10-19T20:50:11.249955Z","level":"info","event":"Task instance is in running state","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:50:11.253583Z","level":"info","event":" Previous state of the Task instance: TaskInstanceState.QUEUED","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:50:11.256388Z","level":"info","event":"Current task name:analyze_peak_hours","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:50:11.257480Z","level":"info","event":"Dag name:velib_dag","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:50:11.328967Z","level":"warning","event":"pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.","category":"UserWarning","filename":"/opt/airflow/dags/velib_dag.py","lineno":559,"logger":"py.warnings"}
+{"timestamp":"2025-10-19T20:50:13.429224Z","level":"info","event":"✅ Peak hours analysis completed - 0 hours analyzed","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:50:13.497453Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator","filename":"python.py","lineno":218}
+{"timestamp":"2025-10-19T20:50:13.556520Z","level":"info","event":"Task instance in success state","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:50:13.560287Z","level":"info","event":" Previous state of the Task instance: TaskInstanceState.RUNNING","logger":"task.stdout"}
+{"timestamp":"2025-10-19T20:50:13.563029Z","level":"info","event":"Task operator:<Task(PythonOperator): analyze_peak_hours>","logger":"task.stdout"}

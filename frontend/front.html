@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vélib Paris - Real-Time Analysis Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 0.9em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .card-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .card-description {
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .dashboard-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #333;
+        }
+
+        .refresh-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: background 0.3s;
+        }
+
+        .refresh-btn:hover {
+            background: #5568d3;
+        }
+
+        .metabase-container {
+            position: relative;
+            width: 100%;
+            height: 900px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .analysis-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .analysis-info h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item strong {
+            color: #667eea;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #4caf50;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚲 Vélib Paris - ETL Analysis Dashboard</h1>
+            <p class="subtitle">
+                <span class="status-indicator"></span>
+                Real-time bike-sharing data analysis • Updated every 5 minutes
+                <span class="badge">LIVE</span>
+            </p>
+        </header>
+
+        <div class="info-cards">
+            <div class="card">
+                <div class="card-title">Data Pipeline</div>
+                <div class="card-value">Airflow</div>
+                <div class="card-description">Automated ETL running every 5 min</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Database</div>
+                <div class="card-value">MySQL</div>
+                <div class="card-description">Historical + Real-time data storage</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Analysis Types</div>
+                <div class="card-value">5+</div>
+                <div class="card-description">Clustering, Utilization, Reliability</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Data Source</div>
+                <div class="card-value">Paris OpenData</div>
+                <div class="card-description">Vélib real-time availability API</div>
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2 class="section-title">📊 Metabase Analytics Dashboard</h2>
+                <button class="refresh-btn" onclick="refreshDashboard()">↻ Refresh Dashboard</button>
+            </div>
+            
+            <div class="metabase-container" id="metabase-frame">
+                <iframe
+                    src="http://localhost:3000/public/dashboard/bca0cdaf-5e85-41a4-b70d-af2bab4954fc"
+                    allowtransparency
+                    id="dashboard-iframe"
+                ></iframe>
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h3 style="color: #667eea; margin-bottom: 20px;">🔬 Analysis Methodology</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>📍 Station Clustering</strong>
+                    <p>Groups stations by behavior patterns: high_traffic_hub, stable_large_station, balanced_station, low_demand, small_station based on capacity, occupancy, and volatility metrics.</p>
+                </div>
+                <div class="info-item">
+                    <strong>⚡ Capacity Utilization</strong>
+                    <p>Analyzes station efficiency with classifications: under_utilized (&lt;30%), balanced, stable (low volatility), volatile (high std), over_utilized (&gt;80%). Includes efficiency scoring.</p>
+                </div>
+                <div class="info-item">
+                    <strong>🔒 Station Reliability</strong>
+                    <p>Measures frequency of empty/full stations. Higher reliability (closer to 1.0) indicates better availability for users. Helps identify problem stations.</p>
+                </div>
+                <div class="info-item">
+                    <strong>🔋 Electric Bike Distribution</strong>
+                    <p>Tracks ratio of e-bikes vs mechanical bikes across arrondissements. Shows correlation with neighborhood demographics and infrastructure.</p>
+                </div>
+                <div class="info-item">
+                    <strong>⏰ Hourly Patterns</strong>
+                    <p>Analyzes bike availability trends throughout the day to identify peak hours (8-9am, 6-7pm) and optimize station rebalancing strategies.</p>
+                </div>
+                <div class="info-item">
+                    <strong>📈 Historical Tracking</strong>
+                    <p>All analyses are stored in history tables enabling trend analysis, seasonality detection, and predictive modeling over time.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h3 style="color: #667eea; margin-bottom: 15px;">🛠️ Technical Stack</h3>
+            <div class="analysis-info">
+                <p><strong>ETL Pipeline:</strong> Apache Airflow with Python operators</p>
+                <p><strong>Data Processing:</strong> Pandas, NumPy for transformations and statistical analysis</p>
+                <p><strong>Storage:</strong> MySQL with normalized schema (stations, stations_history, analysis tables)</p>
+                <p><strong>Visualization:</strong> Metabase for interactive dashboards + Custom HTML frontend</p>
+                <p><strong>Orchestration:</strong> Docker Compose for containerized deployment</p>
+                <p><strong>API Source:</strong> Paris OpenData Vélib real-time availability endpoint</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>🚴 Vélib Analysis Project • Paris OpenData ETL Pipeline</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Data updated every 5 minutes via Airflow DAG • Dashboard auto-refreshes</p>
+        </footer>
+    </div>
+
+    <script>
+        function refreshDashboard() {
+            const iframe = document.getElementById('dashboard-iframe');
+            iframe.src = iframe.src;
+            
+            const btn = document.querySelector('.refresh-btn');
+            btn.textContent = '↻ Refreshing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.textContent = '↻ Refresh Dashboard';
+                btn.disabled = false;
+            }, 2000);
+        }
+
+        // Auto-refresh every 5 minutes to match DAG schedule
+        setInterval(() => {
+            document.getElementById('dashboard-iframe').src = document.getElementById('dashboard-iframe').src;
+        }, 300000);
+
+        // Add loading indicator
+        const iframe = document.getElementById('dashboard-iframe');
+        const container = document.getElementById('metabase-frame');
+        
+        iframe.addEventListener('load', () => {
+            console.log('Dashboard loaded successfully');
+        });
+    </script>
+</body>
+</html>
